@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#071426">
+<title>TYNZ CYBER — Hybrid Edition</title>
+<style>
+:root{--bg:#06111f;--panel:#0b1b2e;--panel2:#10243b;--line:#1c3854;--text:#e8f2ff;--muted:#91a8c2;--blue:#38bdf8;--blue2:#168bd0;--green:#43d9a3;--red:#ff6b7a;--yellow:#ffd166;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#12385a 0,transparent 35%),var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:245px;flex-shrink:0;background:#071526ed;border-right:1px solid var(--line);padding:20px 14px;position:fixed;inset:0 auto 0 0;z-index:20;overflow:auto;transition:.25s}.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 22px}.brand-icon{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#38bdf8,#1768bd);display:grid;place-items:center;color:#001426;font-size:22px;font-weight:900;box-shadow:0 7px 25px #168bd044}.brand strong{font-size:17px;letter-spacing:1.3px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.7px}.nav-label{font-size:10px;color:#66819e;font-weight:800;letter-spacing:1.5px;padding:13px 11px 7px}.nav{display:flex;align-items:center;gap:11px;padding:11px 12px;margin:3px 0;border-radius:11px;color:#a9bfd5;text-decoration:none;cursor:pointer;transition:.18s}.nav:hover,.nav.active{background:linear-gradient(90deg,#123d60,#102b45);color:#fff}.nav.active{box-shadow:inset 3px 0 var(--blue)}.nav .ico{width:19px;text-align:center;color:var(--blue);font-size:16px}.side-bottom{margin-top:24px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#0b2035}.side-bottom small{color:var(--muted)}.main{margin-left:245px;width:calc(100% - 245px);padding:25px clamp(15px,3vw,38px) 50px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:27px}.crumb{color:var(--muted);font-size:12px}.page-title{font-size:24px;font-weight:800;letter-spacing:-.5px;margin:3px 0}.top-actions{display:flex;align-items:center;gap:9px}.status{border:1px solid #1c5b53;background:#0b302b;color:var(--green);border-radius:30px;padding:7px 11px;font-size:11px}.menu-btn{display:none}.card{background:linear-gradient(145deg,#0d2035,#09192b);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}.hero{padding:25px;background:linear-gradient(115deg,#0c2944,#0b1c30 65%,#102b45);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #38bdf822;border-radius:50%;right:-75px;top:-100px;box-shadow:0 0 0 25px #38bdf808,0 0 0 55px #38bdf806}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:2px}.hero h2{font-size:clamp(24px,4vw,36px);margin:8px 0 5px}.hero p{color:#a8bfd5;max-width:600px;margin:0}.hero-actions{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}.btn{border:1px solid #2c5575;background:#123452;color:#eaf7ff;padding:9px 13px;border-radius:10px;font-weight:700;transition:.18s}.btn:hover{transform:translateY(-1px);border-color:var(--blue)}.btn.primary{background:linear-gradient(135deg,#38bdf8,#147dc3);color:#041524;border:0}.btn.ghost{background:transparent}.btn.danger{background:#421f2a;border-color:#73313e;color:#ffb5be}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:17px 0}.stat{padding:15px}.stat .s-label{color:var(--muted);font-size:11px}.stat .s-value{font-size:23px;font-weight:800;margin:4px 0}.stat .s-note{font-size:10px;color:var(--green)}.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.section-head h3{margin:0;font-size:16px}.muted{color:var(--muted)}.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.tool-card{padding:16px;cursor:pointer;transition:.2s}.tool-card:hover{transform:translateY(-3px);border-color:#2e83b5}.tool-icon{width:37px;height:37px;border-radius:11px;background:#123b5c;color:var(--blue);display:grid;place-items:center;font-size:18px;margin-bottom:12px}.tool-card h4{margin:0 0 4px;font-size:14px}.tool-card p{margin:0;color:var(--muted);font-size:11px}.tag{display:inline-block;border-radius:20px;padding:3px 8px;font-size:9px;font-weight:800;letter-spacing:.5px;margin-top:10px}.tag.off{color:var(--green);background:#10372f}.tag.on{color:#7dd3fc;background:#10334d}.page{display:none}.page.active{display:block;animation:fade .2s ease}@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}.tool-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.75fr);gap:15px}.field{margin:12px 0}.field label{display:block;color:#b8cbe0;font-size:12px;font-weight:700;margin-bottom:6px}.input,textarea,select{width:100%;background:#061526;border:1px solid #24415e;border-radius:10px;color:var(--text);padding:11px 12px;outline:none}.input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #38bdf81a}textarea{min-height:105px;resize:vertical}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:120px}.result{padding:12px;border:1px dashed #315674;border-radius:10px;background:#061728;color:#c8e5fa;min-height:44px;white-space:pre-wrap;overflow-wrap:anywhere}.result.good{border-color:#287e68;color:#9af0d0}.result.warn{border-color:#80652c;color:#ffe0a0}.result.bad{border-color:#813e4a;color:#ffb4bd}.hint{font-size:11px;color:var(--muted);margin-top:7px}.terminal{background:#020a12;border:1px solid #1a3b54;border-radius:13px;overflow:hidden}.term-head{padding:10px 13px;background:#0b1d2d;border-bottom:1px solid #18344b;display:flex;justify-content:space-between;color:#9bb5ce;font-size:11px}.term-body{padding:14px;height:310px;overflow:auto;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:#b4e6d3}.term-line{white-space:pre-wrap;overflow-wrap:anywhere}.term-line .prompt{color:var(--blue)}.term-input-wrap{display:flex;padding:10px;border-top:1px solid #18344b;gap:8px}.term-input{background:transparent;border:0;color:#e8f2ff;outline:0;flex:1;min-width:0;font:12px monospace}.list{display:grid;gap:8px}.list-item{display:flex;justify-content:space-between;gap:10px;padding:11px;border-radius:10px;background:#0a1b2d;border:1px solid #1a344d;font-size:12px}.list-item span:last-child{color:var(--muted)}.notice{border-left:3px solid var(--yellow);background:#2c2618;padding:11px 13px;border-radius:0 9px 9px 0;color:#f5dca3;font-size:12px;margin:12px 0}.success-note{border-left-color:var(--green);background:#102a27;color:#b4ead8}.danger-note{border-left-color:var(--red);background:#2c1821;color:#ffc1c8}.meter{height:8px;background:#1a3046;border-radius:20px;overflow:hidden;margin:9px 0}.meter span{height:100%;display:block;width:0;background:var(--red);transition:.25s}.quiz-option{display:block;width:100%;text-align:left;margin:8px 0;padding:11px;border:1px solid var(--line);border-radius:10px;background:#0a1b2d;color:var(--text)}.quiz-option:hover{border-color:var(--blue)}.quiz-option.correct{border-color:var(--green);background:#10332b}.quiz-option.wrong{border-color:var(--red);background:#351c26}.footer{text-align:center;color:#617d99;font-size:10px;padding:28px 0 5px}.hidden{display:none!important}
+@media(max-width:900px){.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-layout{grid-template-columns:1fr}}
+@media(max-width:680px){.sidebar{transform:translateX(-100%);width:260px;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%;padding:17px 14px 35px}.menu-btn{display:inline-flex}.topbar{margin-bottom:19px}.page-title{font-size:21px}.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tool-card{padding:13px}.hero{padding:19px}.stats{gap:9px}.stat{padding:12px}.stat .s-value{font-size:20px}.card{padding:14px}}
+@media(max-width:380px){.tool-grid{grid-template-columns:1fr}.status{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-icon">⌘</div><div><strong>TYNZ CYBER</strong><small>HYBRID EDITION 1.0</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <a class="nav active" data-page="dashboard"><span class="ico">▦</span>Dashboard</a>
+  <div class="nav-label">SECURITY TOOLS</div>
+  <a class="nav" data-page="password"><span class="ico">◈</span>Password Security</a>
+  <a class="nav" data-page="crypto"><span class="ico">⌑</span>Encryption & Hash</a>
+  <a class="nav" data-page="network"><span class="ico">◎</span>IP & Network</a>
+  <a class="nav" data-page="website"><span class="ico">◇</span>Website Analyzer</a>
+  <div class="nav-label">DEVELOPER</div>
+  <a class="nav" data-page="developer"><span class="ico">⌘</span>Developer Tools</a>
+  <a class="nav" data-page="terminal"><span class="ico">›_</span>Terminal Simulator</a>
+  <div class="nav-label">LEARNING</div>
+  <a class="nav" data-page="learning"><span class="ico">▤</span>Cyber Learning</a>
+  <a class="nav" data-page="history"><span class="ico">◷</span>Activity History</a>
+  <a class="nav" data-page="settings"><span class="ico">⚙</span>Settings</a>
+  <div class="side-bottom"><div style="color:var(--green);font-weight:800;font-size:11px">● SYSTEM READY</div><small>Local tools available<br>Online tools need internet</small></div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div class="row" style="flex:initial;gap:10px"><button class="btn menu-btn" id="menuBtn">☰</button><div><div class="crumb">TYNZ CYBER / <span id="crumb">DASHBOARD</span></div><div class="page-title" id="pageTitle">Dashboard</div></div></div>
+  <div class="top-actions"><span class="status" id="netStatus">● Checking connection</span><button class="btn ghost" id="themeBtn" title="Toggle accent">◐</button></div>
+</header>
+
+<section class="page active" id="page-dashboard">
+  <div class="card hero"><div class="eyebrow">CYBERSECURITY TOOLKIT • HYBRID</div><h2>Learn. Analyze. Secure.</h2><p>Ruang kerja digital untuk mempelajari keamanan siber, memeriksa data, dan menggunakan alat bantu developer. Gunakan hanya pada sistem dan domain yang kamu miliki atau diizinkan untuk diuji.</p><div class="hero-actions"><button class="btn primary" data-go="password">Explore tools →</button><button class="btn" data-go="learning">Start learning</button></div></div>
+  <div class="stats">
+    <div class="card stat"><div class="s-label">LOCAL TOOLS</div><div class="s-value">14</div><div class="s-note">● Offline-ready</div></div>
+    <div class="card stat"><div class="s-label">ONLINE MODULES</div><div class="s-value">03</div><div class="s-note">● Internet required</div></div>
+    <div class="card stat"><div class="s-label">ACTIVITY LOG</div><div class="s-value" id="historyCount">0</div><div class="s-note">● Stored on this device</div></div>
+    <div class="card stat"><div class="s-label">CONNECTION</div><div class="s-value" id="connectionValue">—</div><div class="s-note">● Browser status</div></div>
+  </div>
+  <div class="section-head"><h3>Quick access</h3><span class="muted" style="font-size:11px">Pilih modul untuk mulai</span></div>
+  <div class="tool-grid">
+    <div class="card tool-card" data-go="password"><div class="tool-icon">◈</div><h4>Password Security</h4><p>Periksa kekuatan dan buat password acak.</p><span class="tag off">OFFLINE</span></div>
+    <div class="card tool-card" data-go="crypto"><div class="tool-icon">⌑</div><h4>Encryption & Hash</h4><p>Hash SHA-256, Base64, AES-GCM, Caesar.</p><span class="tag off">OFFLINE</span></div>
+    <div class="card tool-card" data-go="network"><div class="tool-icon">◎</div><h4>IP & Network</h4><p>IP publik dan DNS lookup.</p><span class="tag on">ONLINE</span></div>
+    <div class="card tool-card" data-go="website"><div class="tool-icon">◇</div><h4>Website Analyzer</h4><p>Analisis URL dan indikator keamanan.</p><span class="tag off">LOCAL ANALYSIS</span></div>
+    <div class="card tool-card" data-go="developer"><div class="tool-icon">⌘</div><h4>Developer Tools</h4><p>JSON, URL, UUID, timestamp, regex.</p><span class="tag off">OFFLINE</span></div>
+    <div class="card tool-card" data-go="terminal"><div class="tool-icon">›_</div><h4>Terminal Simulator</h4><p>Latihan command dasar dalam sandbox simulasi.</p><span class="tag off">SIMULATOR</span></div>
+  </div>
+  <div class="notice" style="margin-top:17px">Catatan: website statis di browser tidak dapat melakukan pemindaian port, mengambil seluruh HTTP response header lintas-domain, atau mengaudit server secara mendalam. Modul online di sini memakai endpoint publik yang mendukung browser.</div>
+</section>
+
+<section class="page" id="page-password">
+ <div class="section-head"><h3>Password Security</h3><span class="tag off">OFFLINE</span></div>
+ <div class="tool-layout">
+  <div class="card">
+   <h3 style="margin-top:0">Password strength checker</h3>
+   <div class="field"><label>Masukkan password untuk diperiksa</label><input class="input" id="pwInput" type="password" autocomplete="off" placeholder="Ketik contoh password..."></div>
+   <div class="row"><button class="btn" id="pwToggle">Show / Hide</button><button class="btn primary" id="pwCheck">Check strength</button></div>
+   <div class="meter"><span id="pwMeter"></span></div><div id="pwScore" class="result">Hasil pemeriksaan akan muncul di sini.</div>
+   <p class="hint">Pemeriksaan dilakukan lokal di browser. Password yang kamu ketik tidak dikirim ke server dan tidak disimpan ke riwayat.</p>
+  </div>
+  <div class="card">
+   <h3 style="margin-top:0">Secure password generator</h3>
+   <div class="field"><label>Panjang password: <b id="pwLenLabel">18</b></label><input id="pwLen" type="range" min="8" max="64" value="18" style="width:100%;accent-color:var(--blue)"></div>
+   <div class="field"><label><input type="checkbox" id="pwUpper" checked> Huruf besar (A-Z)</label><label><input type="checkbox" id="pwLower" checked> Huruf kecil (a-z)</label><label><input type="checkbox" id="pwNum" checked> Angka (0-9)</label><label><input type="checkbox" id="pwSym" checked> Simbol</label></div>
+   <button class="btn primary" id="pwGenerate">Generate password</button>
+   <div class="field"><label>Hasil</label><div class="result" id="pwGenerated">Klik Generate password.</div></div><button class="btn" id="pwCopy">Copy result</button>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="page-crypto">
+ <div class="section-head"><h3>Encryption & Hash</h3><span class="tag off">OFFLINE • WEB CRYPTO</span></div>
+ <div class="card">
+  <div class="field"><label>Input text</label><textarea id="cryptoInput" placeholder="Masukkan teks yang ingin diproses..."></textarea></div>
+  <div class="row"><button class="btn primary" id="shaBtn">Generate SHA-256</button><button class="btn" id="b64Enc">Base64 Encode</button><button class="btn" id="b64Dec">Base64 Decode</button><button class="btn" id="caesarBtn">Caesar +3</button></div>
+  <div class="field"><label>Output</label><div class="result" id="cryptoOutput">Output akan tampil di sini.</div></div><button class="btn" id="cryptoCopy">Copy output</button>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3 style="margin-top:0">AES-GCM text encryption</h3>
+  <div class="notice">AES-GCM memakai password yang kamu masukkan untuk menurunkan kunci. Simpan password dan ciphertext dengan aman. Jika password hilang, teks tidak bisa dipulihkan.</div>
+  <div class="field"><label>Encryption password</label><input class="input" type="password" id="aesPass" placeholder="Minimal 8 karakter"></div>
+  <div class="row"><button class="btn primary" id="aesEncrypt">Encrypt input text</button><button class="btn" id="aesDecrypt">Decrypt input text</button></div>
+  <div class="field"><label>AES output (format TYNZ-AES1)</label><textarea id="aesOutput" placeholder="Ciphertext akan tampil di sini..."></textarea></div>
+  <p class="hint">Gunakan HTTPS atau localhost agar Web Crypto tersedia. AES-GCM memakai salt dan IV acak baru setiap enkripsi.</p>
+ </div>
+</section>
+
+<section class="page" id="page-network">
+ <div class="section-head"><h3>IP & Network Tools</h3><span class="tag on">ONLINE</span></div>
+ <div class="notice">Fitur ini menghubungi layanan publik pihak ketiga. Jangan gunakan untuk mengirim data sensitif. Hasil bergantung pada ketersediaan layanan dan koneksi internet.</div>
+ <div class="tool-layout">
+  <div class="card">
+   <h3 style="margin-top:0">Public IP checker</h3><p class="muted" style="font-size:12px">Meminta alamat IP publik dari endpoint ipify.</p><button class="btn primary" id="ipBtn">Check my public IP</button><div class="field"><label>Result</label><div class="result" id="ipResult">Belum diperiksa.</div></div>
+  </div>
+  <div class="card">
+   <h3 style="margin-top:0">DNS lookup</h3><div class="field"><label>Domain</label><input class="input" id="dnsDomain" placeholder="contoh.com"></div><div class="row"><select id="dnsType"><option value="A">A — IPv4</option><option value="AAAA">AAAA — IPv6</option><option value="MX">MX — Mail</option><option value="TXT">TXT — Text</option><option value="NS">NS — Nameserver</option><option value="CNAME">CNAME</option></select><button class="btn primary" id="dnsBtn">Lookup DNS</button></div><div class="field"><label>Result</label><div class="result" id="dnsResult">Masukkan domain.</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="page-website">
+ <div class="section-head"><h3>Website Analyzer</h3><span class="tag off">LOCAL ANALYSIS</span></div>
+ <div class="card">
+  <h3 style="margin-top:0">URL safety indicators</h3>
+  <div class="field"><label>URL yang ingin dianalisis</label><input class="input" id="urlInput" placeholder="https://example.com"></div>
+  <button class="btn primary" id="urlAnalyze">Analyze URL</button>
+  <div class="field"><label>Analysis result</label><div class="result" id="urlResult">Analisis memeriksa format dan indikator umum pada URL, bukan reputasi situs secara langsung.</div></div>
+  <div class="notice danger-note">Peringatan: hasil "tidak ditemukan indikator" bukan jaminan bahwa situs aman. Jangan memasukkan password atau data pribadi pada tautan yang tidak kamu percaya.</div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Checklist keamanan browser</h3><div class="list"><div class="list-item"><span>Gunakan HTTPS</span><span>Periksa ikon gembok</span></div><div class="list-item"><span>Periksa ejaan domain</span><span>Hindari typo domain</span></div><div class="list-item"><span>Jangan bagikan OTP</span><span>Rahasiakan kode</span></div><div class="list-item"><span>Unduh dari sumber resmi</span><span>Verifikasi penerbit</span></div></div></div>
+</section>
+
+<section class="page" id="page-developer">
+ <div class="section-head"><h3>Developer Tools</h3><span class="tag off">OFFLINE</span></div>
+ <div class="card">
+  <div class="field"><label>Input</label><textarea id="devInput" placeholder="Masukkan JSON, teks, URL, atau pola regex..."></textarea></div>
+  <div class="row"><button class="btn primary" id="jsonFormat">Format JSON</button><button class="btn" id="jsonMinify">Minify JSON</button><button class="btn" id="urlEncode">URL Encode</button><button class="btn" id="urlDecode">URL Decode</button></div>
+  <div class="row" style="margin-top:9px"><button class="btn" id="htmlEncode">HTML Encode</button><button class="btn" id="uuidBtn">Generate UUID</button><button class="btn" id="timestampBtn">Current timestamp</button><button class="btn" id="wordBtn">Word count</button></div>
+  <div class="field"><label>Output</label><div class="result" id="devOutput">Hasil akan tampil di sini.</div></div><button class="btn" id="devCopy">Copy output</button>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3 style="margin-top:0">Regex tester</h3>
+  <div class="field"><label>Regular expression (tanpa slash)</label><input class="input" id="regexPattern" placeholder="contoh: \\d+"></div>
+  <div class="field"><label>Flags</label><input class="input" id="regexFlags" value="g" placeholder="g, i, m"></div>
+  <div class="field"><label>Test text</label><textarea id="regexText" placeholder="Teks untuk diuji..."></textarea></div>
+  <button class="btn primary" id="regexBtn">Test regex</button><div class="field"><label>Matches</label><div class="result" id="regexOutput">Hasil regex akan tampil di sini.</div></div>
+ </div>
+</section>
+
+<section class="page" id="page-terminal">
+ <div class="section-head"><h3>Terminal Simulator</h3><span class="tag off">SAFE SANDBOX</span></div>
+ <div class="notice">Ini terminal edukasi yang disimulasikan di browser, bukan akses ke terminal Android/server sungguhan. Perintah hanya membaca data contoh dan tidak menjalankan perintah sistem.</div>
+ <div class="terminal">
+  <div class="term-head"><span>● TYNZ-SHELL — sandbox</span><span>user@tynz:~</span></div>
+  <div class="term-body" id="termBody"><div class="term-line">TYNZ CYBER Training Shell v1.0</div><div class="term-line">Ketik <b>help</b> untuk melihat daftar perintah simulasi.</div><div class="term-line">────────────────────────────────────</div></div>
+  <div class="term-input-wrap"><span style="color:var(--blue);font:12px monospace">visitor@tynz:~$</span><input class="term-input" id="termInput" autocomplete="off" spellcheck="false" placeholder="ketik perintah..."><button class="btn primary" id="termRun">Run</button></div>
+ </div>
+ <div class="row" style="margin-top:10px"><button class="btn" data-cmd="help">help</button><button class="btn" data-cmd="about">about</button><button class="btn" data-cmd="whoami">whoami</button><button class="btn" data-cmd="clear">clear</button></div>
+</section>
+
+<section class="page" id="page-learning">
+ <div class="section-head"><h3>Cyber Learning</h3><span class="tag off">OFFLINE</span></div>
+ <div class="tool-grid">
+  <div class="card"><div class="tool-icon">🔐</div><h4>Password hygiene</h4><p class="muted">Gunakan password unik dan panjang untuk setiap akun. Aktifkan MFA jika tersedia.</p></div>
+  <div class="card"><div class="tool-icon">🎣</div><h4>Kenali phishing</h4><p class="muted">Waspadai pesan mendesak, domain tiruan, lampiran tak terduga, dan permintaan OTP.</p></div>
+  <div class="card"><div class="tool-icon">🛡️</div><h4>HTTPS & TLS</h4><p class="muted">TLS membantu melindungi koneksi, tetapi HTTPS saja tidak membuktikan sebuah situs dapat dipercaya.</p></div>
+  <div class="card"><div class="tool-icon">🧩</div><h4>Hashing</h4><p class="muted">Hash menghasilkan sidik jari data satu arah. Hash bukan enkripsi dan tidak bisa didekripsi.</p></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <div class="section-head" style="margin-top:0"><h3>Mini quiz cybersecurity</h3><span class="muted" id="quizCount">Question 1/5</span></div>
+  <h4 id="quizQuestion">Memuat pertanyaan...</h4><div id="quizOptions"></div><div id="quizFeedback" class="hint"></div><div class="row"><button class="btn primary" id="quizNext" disabled>Next question</button><span class="muted" id="quizScore">Score: 0</span></div>
+ </div>
+</section>
+
+<section class="page" id="page-history">
+ <div class="section-head"><h3>Activity History</h3><button class="btn danger" id="clearHistory">Clear history</button></div>
+ <div class="card"><p class="muted" style="font-size:12px">Riwayat menyimpan nama aktivitas dan waktu, bukan isi password atau teks rahasia.</p><div class="list" id="historyList"><div class="muted">Belum ada aktivitas.</div></div></div>
+</section>
+
+<section class="page" id="page-settings">
+ <div class="section-head"><h3>Settings & About</h3></div>
+ <div class="card">
+  <h3 style="margin-top:0">Application settings</h3>
+  <div class="list-item"><span>App name</span><b>TYNZ CYBER</b></div><div class="list-item"><span>Version</span><b>1.0 Hybrid Edition</b></div><div class="list-item"><span>Storage</span><b>Browser LocalStorage</b></div><div class="list-item"><span>Network mode</span><b>Hybrid</b></div>
+  <div class="field"><label>Accent color</label><select id="accentSelect"><option value="#38bdf8">Premium Blue</option><option value="#43d9a3">Cyber Green</option><option value="#a78bfa">Cyber Purple</option></select></div><button class="btn primary" id="saveSettings">Save settings</button>
+  <div class="notice" style="margin-top:15px">Privasi: data riwayat disimpan di browser perangkat ini. Jangan gunakan fitur ini untuk menyimpan password asli. Menghapus data browser dapat menghapus pengaturan dan riwayat.</div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3 style="margin-top:0">About</h3><p class="muted">TYNZ CYBER adalah toolkit pembelajaran keamanan digital. Gunakan secara etis, legal, dan hanya pada aset milik sendiri atau yang memiliki izin tertulis.</p><p class="muted" style="font-size:11px">Built for learning • Android / Acode friendly</p></div>
+</section>
+<div class="footer">TYNZ CYBER • HYBRID EDITION • USE TECHNOLOGY RESPONSIBLY</div>
+</main>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const safeText = v => String(v);
+function logActivity(label){let h=[];try{h=JSON.parse(localStorage.getItem('tynz_history')||'[]')}catch(e){}h.unshift({label,time:new Date().toLocaleString('id-ID')});h=h.slice(0,40);try{localStorage.setItem('tynz_history',JSON.stringify(h))}catch(e){}renderHistory()}
+function getHistory(){try{return JSON.parse(localStorage.getItem('tynz_history')||'[]')}catch(e){return[]}}
+function renderHistory(){const h=getHistory();$('historyCount').textContent=h.length;$('historyList').innerHTML=h.length?h.map(x=>`<div class="list-item"><span>${escapeHTML(x.label)}</span><span>${escapeHTML(x.time)}</span></div>`).join(''):'<div class="muted">Belum ada aktivitas.</div>'}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const pageNames={dashboard:'Dashboard',password:'Password Security',crypto:'Encryption & Hash',network:'IP & Network',website:'Website Analyzer',developer:'Developer Tools',terminal:'Terminal Simulator',learning:'Cyber Learning',history:'Activity History',settings:'Settings'};
+function goPage(name){if(!pageNames[name])return;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+name).classList.add('active');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===name));$('pageTitle').textContent=pageNames[name];$('crumb').textContent=name.toUpperCase();$('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(n=>n.addEventListener('click',()=>goPage(n.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(n=>n.addEventListener('click',()=>goPage(n.dataset.go)));
+$('menuBtn').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+document.addEventListener('click',e=>{if(window.innerWidth<=680&&$('sidebar').classList.contains('open')&&!$('sidebar').contains(e.target)&&!$('menuBtn').contains(e.target))$('sidebar').classList.remove('open')});
+function updateNet(){const on=navigator.onLine;$('netStatus').textContent=on?'● Browser online':'● Offline mode';$('netStatus').style.color=on?'var(--green)':'var(--yellow)';$('connectionValue').textContent=on?'ONLINE':'OFFLINE'}
+window.addEventListener('online',updateNet);window.addEventListener('offline',updateNet);updateNet();renderHistory();
+
+// Password checker and generator
+$('pwLen').addEventListener('input',()=>$('pwLenLabel').textContent=$('pwLen').value);
+$('pwToggle').addEventListener('click',()=>$('pwInput').type=$('pwInput').type==='password'?'text':'password');
+$('pwCheck').addEventListener('click',()=>{const p=$('pwInput').value;if(!p){$('pwScore').textContent='Masukkan password contoh terlebih dahulu.';return}
+let score=0;const checks=[p.length>=12,/[a-z]/.test(p),/[A-Z]/.test(p),/[0-9]/.test(p),/[^A-Za-z0-9]/.test(p),!/(1234|password|qwerty|admin)/i.test(p)];score=checks.filter(Boolean).length;
+const labels=['Sangat lemah','Lemah','Cukup','Baik','Kuat','Sangat kuat'];const idx=score<=1?0:score===2?1:score===3?2:score===4?3:score===5?4:5;
+$('pwMeter').style.width=(score/6*100)+'%';$('pwMeter').style.background=score<3?'var(--red)':score<5?'var(--yellow)':'var(--green)';
+$('pwScore').className='result '+(score<3?'bad':score<5?'warn':'good');$('pwScore').textContent=labels[idx]+' ('+score+'/6)\n'+checks.map((v,i)=>(v?'✓ ':'✗ ')+['Minimal 12 karakter','Ada huruf kecil','Ada huruf besar','Ada angka','Ada simbol','Tidak memakai pola umum'][i]).join('\n')+'\nCatatan: ini pemeriksaan heuristik, bukan audit kebocoran password.';logActivity('Password strength check')});
+$('pwGenerate').addEventListener('click',()=>{let sets=[];if($('pwUpper').checked)sets.push('ABCDEFGHJKLMNPQRSTUVWXYZ');if($('pwLower').checked)sets.push('abcdefghijkmnopqrstuvwxyz');if($('pwNum').checked)sets.push('23456789');if($('pwSym').checked)sets.push('!@#$%^&*()-_=+?');if(!sets.length){$('pwGenerated').textContent='Pilih minimal satu jenis karakter.';return}
+const len=+$('pwLen').value;const all=sets.join('');const arr=new Uint32Array(len);if(!crypto||!crypto.getRandomValues){$('pwGenerated').textContent='Secure random tidak tersedia di browser ini.';return}crypto.getRandomValues(arr);let out=sets.map(s=>s[arr[sets.indexOf(s)]%s.length]);for(let i=out.length;i<len;i++)out.push(all[arr[i]%all.length]);for(let i=out.length-1;i>0;i--){const j=arr[i]% (i+1);[out[i],out[j]]=[out[j],out[i]]}$('pwGenerated').textContent=out.join('');logActivity('Password generated')});
+$('pwCopy').addEventListener('click',()=>copyText($('pwGenerated').textContent));
+
+// Clipboard helper
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Berhasil disalin.')}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Berhasil disalin.')}catch(_){toast('Gagal menyalin. Salin manual.')}ta.remove()}}
+let toastTimer;function toast(msg){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#153b58;border:1px solid #38bdf8;color:white;padding:10px 15px;border-radius:10px;z-index:100;font-size:12px;box-shadow:0 8px 25px #0008';document.body.appendChild(el)}el.textContent=msg;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2200)}
+// Crypto
+const enc=new TextEncoder(),dec=new TextDecoder();
+async function sha256(text){const b=await crypto.subtle.digest('SHA-256',enc.encode(text));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('shaBtn').addEventListener('click',async()=>{try{$('cryptoOutput').textContent=await sha256($('cryptoInput').value);logActivity('SHA-256 generated')}catch(e){$('cryptoOutput').textContent='Web Crypto tidak tersedia. Buka melalui HTTPS atau localhost.'}});
+$('b64Enc').addEventListener('click',()=>{try{$('cryptoOutput').textContent=btoa(String.fromCharCode(...enc.encode($('cryptoInput').value)));logActivity('Base64 encoded')}catch(e){$('cryptoOutput').textContent='Gagal encode: '+e.message}});
+$('b64Dec').addEventListener('click',()=>{try{const raw=atob($('cryptoInput').value.trim());const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));$('cryptoOutput').textContent=dec.decode(bytes);logActivity('Base64 decoded')}catch(e){$('cryptoOutput').textContent='Base64 tidak valid atau bukan UTF-8.'}});
+$('caesarBtn').addEventListener('click',()=>{const s=$('cryptoInput').value;$('cryptoOutput').textContent=s.replace(/[a-z]/gi,c=>String.fromCharCode((c.charCodeAt(0)-(c===c.toUpperCase()?65:97)+3)%26+(c===c.toUpperCase()?65:97)));logActivity('Caesar cipher applied')});
+$('cryptoCopy').addEventListener('click',()=>copyText($('cryptoOutput').textContent));
+async function deriveAES(pass,salt){const material=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+$('aesEncrypt').addEventListener('click',async()=>{try{const p=$('aesPass').value,plain=$('cryptoInput').value;if(p.length<8)throw Error('Password enkripsi minimal 8 karakter.');if(!crypto.subtle)throw Error('Web Crypto tidak tersedia. Gunakan HTTPS/localhost.');const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveAES(p,salt),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(plain));const toB64=a=>btoa(String.fromCharCode(...a));$('aesOutput').value='TYNZ-AES1.'+[salt,iv,new Uint8Array(cipher)].map(toB64).join('.');logActivity('Text encrypted with AES-GCM')}catch(e){toast(e.message)}});
+$('aesDecrypt').addEventListener('click',async()=>{try{const p=$('aesPass').value,parts=$('aesOutput').value.trim().split('.');if(parts.length!==4||parts[0]!=='TYNZ-AES1')throw Error('Format ciphertext tidak dikenali.');if(!p)throw Error('Masukkan password enkripsi.');const fromB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const salt=fromB64(parts[1]),iv=fromB64(parts[2]),cipher=fromB64(parts[3]),key=await deriveAES(p,salt),plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,cipher);$('cryptoInput').value=dec.decode(plain);toast('Berhasil decrypt ke kolom input.');logActivity('Text decrypted with AES-GCM')}catch(e){toast('Decrypt gagal: password salah atau data rusak.')}});
+// Network requests
+async function fetchTimeout(url,ms=12000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);try{return await fetch(url,{signal:controller.signal,cache:'no-store'})}finally{clearTimeout(timer)}}
+$('ipBtn').addEventListener('click',async()=>{const out=$('ipResult');out.textContent='Menghubungi layanan IP publik...';try{if(!navigator.onLine)throw Error('Perangkat sedang offline.');const r=await fetchTimeout('https://api.ipify.org?format=json');if(!r.ok)throw Error('Layanan merespons HTTP '+r.status);const d=await r.json();if(!d.ip)throw Error('Alamat IP tidak ditemukan.');out.className='result good';out.textContent='Public IP: '+d.ip+'\nSumber: api.ipify.org';logActivity('Public IP lookup')}catch(e){out.className='result bad';out.textContent='Tidak bisa mengambil IP: '+(e.name==='AbortError'?'waktu permintaan habis':e.message)}});
+$('dnsBtn').addEventListener('click',async()=>{const domain=$('dnsDomain').value.trim().replace(/^https?:\/\//,'').split('/')[0],type=$('dnsType').value,out=$('dnsResult');if(!domain||!/^(?=.{1,253}$)([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)(\.([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?))+$/.test(domain)){out.textContent='Masukkan nama domain yang valid, contoh example.com.';return}out.textContent='Melakukan DNS lookup...';try{if(!navigator.onLine)throw Error('Perangkat sedang offline.');const r=await fetchTimeout('https://cloudflare-dns.com/dns-query?name='+encodeURIComponent(domain)+'&type='+type);if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(!d.Answer||!d.Answer.length){out.textContent='Tidak ada record '+type+' yang ditemukan.';return}out.className='result good';out.textContent=d.Answer.map(a=>'Type '+a.type+': '+a.data+' (TTL '+a.TTL+'s)').join('\n');logActivity('DNS lookup: '+domain+' '+type)}catch(e){out.className='result bad';out.textContent='DNS lookup gagal: '+e.message+'. Coba lagi atau periksa koneksi.'}});
+// URL analyzer
+$('urlAnalyze').addEventListener('click',()=>{const raw=$('urlInput').value.trim(),out=$('urlResult');try{const u=new URL(raw);let flags=[];if(u.protocol!=='https:')flags.push('Tidak menggunakan HTTPS.');if(u.username||u.password)flags.push('URL berisi user-info sebelum nama host. Periksa dengan sangat hati-hati.');if(u.hostname.startsWith('xn--')||u.hostname.split('.').some(x=>x.startsWith('xn--')))flags.push('Domain memakai punycode; periksa kemungkinan karakter mirip.');if(u.hostname.split('.').length>5)flags.push('Subdomain cukup banyak; periksa domain utama.');if(u.hostname.match(/\d{1,3}(\.\d{1,3}){3}/))flags.push('Host berupa alamat IPv4, bukan nama domain.');if(u.hostname.includes('-')&&u.hostname.length>25)flags.push('Nama host panjang dan mengandung tanda hubung. Periksa ejaan.');if(u.href.length>180)flags.push('URL sangat panjang. Periksa parameter dan tujuan tautan.');if(/login|verify|wallet|gift|free|prize|account|secure/i.test(u.href))flags.push('Ada kata yang sering muncul pada tautan umpan. Kata ini sendiri bukan bukti phishing.');out.className='result '+(flags.length?'warn':'good');out.textContent='Host: '+u.hostname+'\nProtocol: '+u.protocol+'\nPort: '+(u.port||'default')+'\n'+(flags.length?'Indikator untuk diperiksa:\n• '+flags.join('\n• '):'Tidak ditemukan indikator sederhana dari aturan lokal.')+'\n\nIni bukan pemeriksaan reputasi atau jaminan keamanan situs.';logActivity('URL analyzed: '+u.hostname)}catch(e){out.className='result bad';out.textContent='URL tidak valid. Sertakan protokol, misalnya https://example.com'}});
+// Developer tools
+const devOut=t=>$('devOutput').textContent=t,devIn=()=>$('devInput').value;
+$('jsonFormat').addEventListener('click',()=>{try{devOut(JSON.stringify(JSON.parse(devIn()),null,2));logActivity('JSON formatted')}catch(e){devOut('JSON error: '+e.message)}});
+$('jsonMinify').addEventListener('click',()=>{try{devOut(JSON.stringify(JSON.parse(devIn())));logActivity('JSON minified')}catch(e){devOut('JSON error: '+e.message)}});
+$('urlEncode').addEventListener('click',()=>{devOut(encodeURIComponent(devIn()));logActivity('URL encoded')});
+$('urlDecode').addEventListener('click',()=>{try{devOut(decodeURIComponent(devIn()))}catch(e){devOut('Encoding tidak valid: '+e.message)}});
+$('htmlEncode').addEventListener('click',()=>{devOut(devIn().replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])))});
+$('uuidBtn').addEventListener('click',()=>{devOut(crypto.randomUUID?crypto.randomUUID():'UUID generator tidak didukung browser ini.') ;logActivity('UUID generated')});
+$('timestampBtn').addEventListener('click',()=>devOut('Unix seconds: '+Math.floor(Date.now()/1000)+'\nUnix milliseconds: '+Date.now()+'\nLocal: '+new Date().toString()));
+$('wordBtn').addEventListener('click',()=>{const s=devIn().trim();devOut('Characters: '+devIn().length+'\nWords: '+(s?s.split(/\s+/).length:0)+'\nLines: '+(devIn()?devIn().split(/\r\n|\r|\n/).length:0))});
+$('devCopy').addEventListener('click',()=>copyText($('devOutput').textContent));
+$('regexBtn').addEventListener('click',()=>{try{const re=new RegExp($('regexPattern').value,$('regexFlags').value),s=$('regexText').value;let matches;if(re.global){matches=[...s.matchAll(re)].map(m=>`"${m[0]}" at index ${m.index}`)}else{const m=re.exec(s);matches=m?[`"${m[0]}" at index ${m.index}`]:[]}$('regexOutput').textContent=matches.length?matches.join('\n'):'No match found.';logActivity('Regex tested')}catch(e){$('regexOutput').textContent='Regex error: '+e.message}});
+// Terminal sandbox
+const term=$('termBody');
+function termWrite(text,kind=''){const d=document.createElement('div');d.className='term-line';if(kind==='input'){const p=document.createElement('span');p.className='prompt';p.textContent='visitor@tynz:~$ ';d.appendChild(p)}d.appendChild(document.createTextNode(text));term.appendChild(d);term.scrollTop=term.scrollHeight}
+const commands={
+help:()=>`Available commands:
+  help       Show this help
+  about      About this simulator
+  whoami     Show simulated user
+  date       Show local date and time
+  clear      Clear terminal screen
+  ls         List sample sandbox files
+  pwd        Show simulated directory
+  uname      Show simulated environment
+  echo TEXT  Print text
+  history    Show this session's commands
+  scan       Show a safe sample security checklist
+  exit       Return to the dashboard`,
+about:()=>'TYNZ Training Shell — browser-based command simulator. No operating-system commands are executed.',
+whoami:()=>'visitor (simulated account)',
+date:()=>new Date().toString(),
+ls:()=>'Documents/   notes.txt   sample.json   learning/',
+pwd:()=>'/home/visitor (simulated)',
+uname:()=>'TYNZ-Sandbox 1.0 | Browser environment | Read-only simulation',
+scan:()=>'SAFE CHECKLIST (sample only)\n[OK] Use HTTPS on your own site\n[OK] Enable multi-factor authentication\n[CHECK] Keep software updated\n[CHECK] Review account recovery options\nNo ports or external hosts were scanned.',
+history:()=>termCommands.slice(-12).map((x,i)=>(i+1)+'. '+x).join('\n')||'No commands yet'
+};let termCommands=[];
+function runCommand(cmd){const c=cmd.trim();if(!c)return;termWrite(c,'input');termCommands.push(c);const parts=c.split(' '),name=parts[0].toLowerCase(),arg=parts.slice(1).join(' ');if(name==='clear'){term.innerHTML='';return}if(name==='echo'){termWrite(arg);return}if(name==='exit'){termWrite('Simulator tetap aman. Navigasi ke dashboard.');goPage('dashboard');return}if(commands[name])termWrite(commands[name]());else termWrite('Command not found: '+name+'. Ketik "help".');}
+$('termRun').addEventListener('click',()=>{runCommand($('termInput').value);$('termInput').value='';$('termInput').focus()});
+$('termInput').addEventListener('keydown',e=>{if(e.key==='Enter'){$('termRun').click()}});
+document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>runCommand(b.dataset.cmd)));
+
+// Quiz
+const questions=[
+{q:'Apa fungsi utama MFA (Multi-Factor Authentication)?',a:['Mempercepat internet','Menambah lapisan verifikasi akun','Menghapus virus otomatis','Menyembunyikan alamat IP'],c:1,why:'MFA meminta lebih dari satu bukti verifikasi sehingga akun lebih sulit diambil alih.'},
+{q:'Apa perbedaan hash dan enkripsi?',a:['Hash satu arah, enkripsi dapat dibalik dengan kunci','Keduanya selalu bisa didekripsi','Hash membutuhkan internet','Tidak ada perbedaan'],c:0,why:'Hash dirancang satu arah. Enkripsi dapat dipulihkan menggunakan kunci yang sesuai.'},
+{q:'Apa yang sebaiknya dilakukan saat menerima tautan login mencurigakan?',a:['Masukkan password untuk mengecek','Teruskan ke teman','Jangan klik; buka situs resmi secara manual','Kirim kode OTP'],c:2,why:'Buka layanan lewat alamat resmi yang kamu ketik sendiri, bukan dari tautan mencurigakan.'},
+{q:'Apakah ikon HTTPS menjamin sebuah situs jujur?',a:['Ya, selalu','Tidak; HTTPS melindungi koneksi, bukan menjamin niat situs','Hanya untuk media sosial','Ya, jika desainnya bagus'],c:1,why:'Situs phishing juga bisa memakai HTTPS. Tetap periksa domain dan konteks.'},
+{q:'Apa cara terbaik mengelola password?',a:['Satu password untuk semua akun','Gunakan tanggal lahir','Bagikan dengan teman dekat','Password unik dan panjang untuk tiap akun'],c:3,why:'Password unik membatasi dampak jika salah satu layanan mengalami kebocoran.'}
+];let qIndex=0,qScore=0,qAnswered=false;
+function showQuestion(){const q=questions[qIndex];$('quizCount').textContent=`Question ${qIndex+1}/${questions.length}`;$('quizQuestion').textContent=q.q;$('quizOptions').innerHTML='';qAnswered=false;$('quizFeedback').textContent='';$('quizNext').disabled=true;$('quizNext').textContent=qIndex===questions.length-1?'Finish quiz':'Next question';q.a.forEach((a,i)=>{const b=document.createElement('button');b.className='quiz-option';b.textContent=String.fromCharCode(65+i)+'. '+a;b.addEventListener('click',()=>answerQuestion(i,b));$('quizOptions').appendChild(b)})}
+function answerQuestion(i,btn){if(qAnswered)return;qAnswered=true;const q=questions[qIndex];const opts=[...$('quizOptions').children];opts.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct')});if(i===q.c){qScore++;$('quizFeedback').textContent='Benar! '+q.why}else{$('quizFeedback').textContent='Belum tepat. '+q.why;btn.classList.add('wrong')}$('quizScore').textContent='Score: '+qScore;$('quizNext').disabled=false}
+$('quizNext').addEventListener('click',()=>{if(!qAnswered)return;if(qIndex<questions.length-1){qIndex++;showQuestion()}else{$('quizQuestion').textContent='Quiz selesai! Skor kamu: '+qScore+'/'+questions.length;$('quizOptions').innerHTML='';$('quizFeedback').textContent='Bagus sudah berlatih. Tekan Restart untuk mencoba lagi.';$('quizNext').textContent='Restart';$('quizNext').disabled=false;$('quizNext').onclick=()=>{qIndex=0;qScore=0;$('quizScore').textContent='Score: 0';$('quizNext').onclick=null;showQuestion()};logActivity('Cybersecurity quiz completed: '+qScore+'/'+questions.length)}});
+showQuestion();
+
+// History and settings
+$('clearHistory').addEventListener('click',()=>{if(confirm('Hapus seluruh riwayat aktivitas di perangkat ini?')){localStorage.removeItem('tynz_history');renderHistory();toast('Riwayat dihapus.')}});
+$('saveSettings').addEventListener('click',()=>{const color=$('accentSelect').value;document.documentElement.style.setProperty('--blue',color);try{localStorage.setItem('tynz_accent',color)}catch(e){}toast('Pengaturan disimpan.')});
+try{const saved=localStorage.getItem('tynz_accent');if(saved){document.documentElement.style.setProperty('--blue',saved);$('accentSelect').value=saved}}catch(e){}
+$('themeBtn').addEventListener('click',()=>{const current=getComputedStyle(document.documentElement).getPropertyValue('--blue').trim();const next=current==='#38bdf8'?'#43d9a3':'#38bdf8';document.documentElement.style.setProperty('--blue',next);$('accentSelect').value=next;try{localStorage.setItem('tynz_accent',next)}catch(e){}});
+</script>
+</body>
+</html>
